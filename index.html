@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamVault | Video Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <nav class="navbar"><div class="nav-left"><button class="menu-btn" onclick="toggleSidebar()">☰</button><div class="logo">▶ Stream<span>Vault</span></div></div><div class="search-bar"><input type="text" placeholder="Search videos..." id="searchInput" oninput="searchVideos()"><button>🔍</button></div><div class="nav-right"><button class="nav-icon">🔔</button><button class="btn-upload" onclick="showUpload()">⬆ Upload</button><div class="avatar">H</div></div></nav>
+    <div class="content-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <a href="#" class="sb-item active" onclick="setCategory('all',this)">🏠 Home</a>
+            <a href="#" class="sb-item" onclick="setCategory('trending',this)">🔥 Trending</a>
+            <a href="#" class="sb-item" onclick="setCategory('music',this)">🎵 Music</a>
+            <a href="#" class="sb-item" onclick="setCategory('gaming',this)">🎮 Gaming</a>
+            <a href="#" class="sb-item" onclick="setCategory('education',this)">📚 Education</a>
+            <a href="#" class="sb-item" onclick="setCategory('tech',this)">💻 Technology</a>
+            <a href="#" class="sb-item" onclick="setCategory('news',this)">📰 News</a>
+            <div class="sb-divider"></div>
+            <a href="#" class="sb-item">📚 Library</a>
+            <a href="#" class="sb-item">🕐 Watch Later</a>
+            <a href="#" class="sb-item">👍 Liked</a>
+            <a href="#" class="sb-item">📥 Downloads</a>
+            <div class="sb-divider"></div>
+            <div class="sb-label">PLAYLISTS</div>
+            <a href="#" class="sb-item">🎵 My Favorites</a>
+            <a href="#" class="sb-item">📖 Learn to Code</a>
+            <a href="#" class="sb-item">🎮 Best of Gaming</a>
+        </aside>
+        <main class="main-content" id="mainContent">
+            <div class="featured-section" id="featured"></div>
+            <div class="section-title">Recommended for You</div>
+            <div class="video-grid" id="videoGrid"></div>
+        </main>
+    </div>
+    <!-- Video player modal -->
+    <div class="player-overlay" id="playerOverlay" onclick="closePlayer()">
+        <div class="player-container" onclick="event.stopPropagation()">
+            <div class="player-video"><div class="player-canvas" id="playerCanvas"></div><div class="player-controls"><button onclick="togglePlay()">⏯</button><div class="progress-bar" onclick="seek(event)"><div class="progress-fill" id="progressFill"></div></div><span class="time-display" id="timeDisplay">0:00 / 3:45</span><button onclick="toggleFullscreen()">⛶</button></div></div>
+            <div class="player-info"><h2 id="playerTitle"></h2><div class="player-meta"><span id="playerViews"></span><span id="playerDate"></span></div><div class="player-actions"><button class="action-btn" onclick="likeVideo()">👍 <span id="likeCount">0</span></button><button class="action-btn">👎</button><button class="action-btn">↗ Share</button><button class="action-btn" onclick="saveVideo()">📥 Save</button></div><div class="channel-info"><div class="channel-avatar" id="channelAvatar"></div><div class="channel-details"><div class="channel-name" id="channelName"></div><div class="channel-subs" id="channelSubs"></div></div><button class="btn-subscribe">Subscribe</button></div><div class="description" id="playerDesc"></div></div>
+            <div class="comments-section"><h3>Comments <span id="commentCount">0</span></h3><div class="comment-input"><input type="text" id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')addComment()"><button onclick="addComment()">Post</button></div><div id="commentsList"></div></div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+</div>
+<script src="script.js"></script>
+</body></html>
